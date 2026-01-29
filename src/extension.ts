@@ -39,11 +39,9 @@ export function activate(context: vscode.ExtensionContext) {
 
         try {
             if (platform === 'win32') {
-                // Windows: Open a new cmd/PowerShell window and run opencode
-                // Using 'start' to open a new window, then cd to the directory and run opencode
-                cp.spawn('cmd.exe', ['/c', 'start', 'cmd.exe', '/k', `cd /d "${workspacePath}" && opencode`], {
-                    detached: true,
-                    stdio: 'ignore'
+                // Windows: Open a new Windows Terminal and run opencode
+                cp.exec(`wt -d "${workspacePath}" cmd /k opencode`, {
+                    cwd: workspacePath
                 });
             } else if (platform === 'darwin') {
                 // macOS: Open a new Terminal.app window

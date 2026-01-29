@@ -2,7 +2,7 @@
   "name": "opencode-launcher",
   "displayName": "OpenCode Launcher",
   "description": "Adds a button to open a new terminal window and run opencode in the current workspace",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "your-publisher-name",
   "engines": {
     "vscode": "^1.85.0"
@@ -24,8 +24,7 @@
       "editor/title": [
         {
           "command": "opencode-launcher.launch",
-          "group": "navigation",
-          "when": "editorFocus"
+          "group": "navigation"
         }
       ]
     }
